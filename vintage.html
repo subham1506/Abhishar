@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retro / 30s Cartoon — Vintage Theme</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=VT323&family=PT+Sans+Narrow:wght@700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------- VINTAGE RETRO PALETTE -------------------- */
+      :root{
+        /* Aged Parchment / Antique Paper */
+        --cream: #F0E6D2; 
+        /* Faded Petrol / Teal (Classic 30s Poster Blue) */
+        --muted-blue: #5E8C97; 
+        /* Burnt Sienna / Vintage Red Ink */
+        --coral: #C94C38; 
+        /* Warm Sepia Black (Softer than pure black) */
+        --shadow-dark: #241F1C; 
+        /* Mustard / Goldenrod */
+        --soft-yellow: #D9A945; 
+        /* Ink Black */
+        --ink: #12100E; 
+        /* Warm Grey / Stone */
+        --muted-gray: #7D766A; 
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; transition: none !important; }
+    }
+
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'PT Sans Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* ENHANCED GRAIN: subtle paper/film grain overlay */
+    body::after{
+      content:'';position:fixed;inset:0;pointer-events:none;
+      opacity:0.08; /* Slightly increased for more texture */
+      background-image:radial-gradient(rgba(46, 40, 30, 0.15) 1px, transparent 1px);
+      background-size:4px 4px;
+      mix-blend-mode:multiply;
+      z-index: 9999;
+    }
+
+    /* ---------- Page layout ---------- */
+    header{position:fixed;left:0;top:0;width:100%;z-index:60}
+    .nav-inner{max-width:1200px;margin:12px auto;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    
+    .brand .logo-wrap{
+      width:84px;height:64px;display:flex;align-items:center;justify-content:center;
+      background:var(--muted-blue);
+      border: 2px solid var(--ink); /* Added ink border for retro feel */
+      border-radius:10px;
+      box-shadow:4px 4px 0 var(--shadow-dark); /* Hard shadow */
+      transform:translateY(0);
+      animation:logo-bob 3s ease-in-out infinite;
+    }
+    
+    .brand h3{font-family:'Bangers',cursive;font-size:28px;color:var(--coral);text-shadow:2px 2px 0 var(--cream), 4px 4px 0 var(--shadow-dark); letter-spacing: 1px;}
+
+    @keyframes logo-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    nav ul{display:flex;gap:18px;list-style:none}
+    nav a{color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:8px;font-weight:700; text-transform: uppercase; font-family: 'Courier Prime', monospace; letter-spacing: -0.5px;}
+    nav a:hover{background:rgba(0,0,0,0.06);color: var(--coral); transform:translateY(-2px);transition:all .18s ease}
+
+    /* ---------- Hero ---------- */
+    .hero{min-height:82vh;display:flex;align-items:center;justify-content:center;padding-top:90px;position:relative;overflow:hidden}
+
+    /* paper mountain cut at top like the picture */
+    .hero::before{
+      content:'';position:absolute;left:0;top:0;width:100%;height:170px;background:var(--muted-blue);
+      clip-path:polygon(0 40%,12% 25%,26% 33%,42% 20%,62% 33%,78% 22%,92% 30%,100% 0,100% 100%,0 100%);
+      z-index:1;
+      border-bottom: 3px solid var(--ink); /* Outline style */
+    }
+
+    .hero-inner{max-width:1200px;width:100%;padding:40px 24px;display:grid;grid-template-columns:1fr 420px;align-items:center;gap:28px;z-index:10}
+
+    /* Left: large retro headline */
+    .headline-wrap{background:transparent}
+    .headline{
+      font-family:'Bangers',cursive;
+      font-size:140px;
+      line-height:0.9;
+      letter-spacing:2px;color:var(--coral);
+      display:inline-block;position:relative;
+      padding:20px 20px 8px 12px;
+      text-transform:uppercase;
+      opacity:0;
+      transform:translateY(100px) rotate(-2deg);
+      animation:headline-in forwards ;
+      -webkit-text-stroke: 2px var(--ink); /* Ink outline on text */
+    }
+
+    @keyframes headline-in{to{opacity:1;transform:translateY(0) rotate(0deg)}}
+
+    /* thick 3D long shadow like the poster - animate the shadow slightly */
+    .headline::after{
+      content:'';position:absolute;left:22px;top:22px;width:100%;height:100%;background:var(--shadow-dark);z-index:-1;transform:skewX(-12deg);border-radius:4px;filter:drop-shadow(0 2px 0 rgba(0,0,0,0.15));opacity:0;animation:shadow-fade .9s .1s forwards
+    }
+
+    @keyframes shadow-fade{to{opacity:1}}
+
+    /* small star sticker - bounce */
+    .sticker{
+      position:absolute;left:-26px;top:20px;background:var(--soft-yellow);padding:8px 12px;border-radius:50%;
+      border: 2px solid var(--ink);
+      width: 60px; height: 60px; display:flex; align-items:center; justify-content:center;
+      transform:rotate(-14deg) scale(.9);font-weight:700;color:var(--ink);animation:sticker-bounce 1.2s ease .6s both;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    }
+    @keyframes sticker-bounce{0%{transform:rotate(-24deg) scale(.6);opacity:0}60%{transform:rotate(-12deg) scale(1.06);opacity:1}100%{transform:rotate(-14deg) scale(1)}}
+
+    /* subtitle box like 'classic old cartoons' */
+    .subtitle-box{
+      display:inline-block;margin-top:12px;background:var(--soft-yellow);padding:10px 16px;
+      border: 2px solid var(--ink);
+      border-radius:0px; /* squarer look for vintage */
+      box-shadow:6px 6px 0 var(--shadow-dark);
+      font-weight:700; font-family: 'Courier Prime', monospace;
+      opacity:0;transform:translateY(8px);animation:subtitle-in .7s .5s forwards
+    }
+    @keyframes subtitle-in{to{opacity:1;transform:translateY(0)}}
+
+    /* Right column: cartoon figure */
+    .hero-side{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .cartoon-card{
+      width:360px;height:320px;border-radius:4px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 12px 12px 0 var(--shadow-dark);
+      position:relative;overflow:visible;transform:translateY(14px);opacity:0;animation:card-pop .9s .45s forwards
+    }
+    .cartoon-card img{width:90%;height:auto;display:block; filter: sepia(0.2) contrast(1.1);}
+
+    @keyframes card-pop{to{transform:translateY(0);opacity:1}}
+
+    /* decorative glove element */
+    .glove{position:absolute;right:-40px;bottom:-40px;width:140px;transform:rotate(-8deg);animation:glove-sway 2.4s ease-in-out infinite}
+    @keyframes glove-sway{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-8px)}}
+
+    /* flying plane across top */
+    .plane{
+      position:absolute;top:28px;right:-120px;width:120px;height:48px;
+      /* Placeholder image */
+      background-image:url('/mnt/data/16abdcd1-3f4d-43dc-9b0d-635ea5a45af4.png');
+      background-size:contain;background-repeat:no-repeat;z-index:50;opacity:0.95;transform:rotate(-6deg);animation:plane-fly 12s linear infinite
+    }
+    @keyframes plane-fly{0%{right:-160px;transform:translateX(0) rotate(-6deg)}50%{right:50%;transform:translateX(-50vw) rotate(-2deg)}100%{right:120%;transform:translateX(-120vw) rotate(6deg)}}
+
+    /* ---------- Sections ---------- */
+    .section{max-width:1100px;margin:72px auto;padding:0 20px}
+    .section h2{
+      font-family:'Bangers',cursive;color:var(--coral);font-size:44px;margin-bottom:8px;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;
+      text-shadow: 2px 2px 0 var(--shadow-dark);
+    }
+    .section.in-view h2{opacity:1;transform:translateY(0)}
+    .section p.lead{color:var(--muted-gray);max-width:820px; font-family: 'Courier Prime', monospace; font-size: 1.1rem;}
+
+    /* gallery cards with retro rounded offset shadows */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+    .card{
+      background:#fff;border-radius:4px;padding:12px;position:relative;overflow:hidden;
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+      transform:translateY(18px);opacity:0;transition:all .5s cubic-bezier(.2,.8,.2,1)
+    }
+    .card:hover{
+      transform: translateY(-4px) !important;
+      box-shadow: 8px 8px 0 var(--coral);
+    }
+    .card.in-view{transform:translateY(0);opacity:1}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:2px; filter: grayscale(0.2) sepia(0.2);}
+    .card h4{margin-top:10px;font-weight:700; font-family: 'Bangers', cursive; letter-spacing: 0.5px; font-size: 1.2rem;}
+    .card p{color:var(--muted-gray);font-size:14px; font-family: 'Courier Prime', monospace;}
+
+    /* footer */
+    footer{
+        background:var(--muted-blue);
+        border-top: 4px solid var(--ink);
+        padding:36px 20px;margin-top:40px
+    }
+    footer .inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
+
+    /* ---------- Retro Video Section (new) ---------- */
+    .video-section{
+      max-width: none;               /* allow full-bleed */
+      padding:18px 0;
+      margin-top:18px;
+      background: linear-gradient(180deg, rgba(94,140,151,0.03), rgba(201,76,56,0.02));
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      box-shadow: none;
+    }
+
+    .video-wrap{
+      width:100vw;
+      margin-left: calc(50% - 50vw); /* full-bleed center trick */
+      min-width:100%;
+      background:#fff;
+      border-top:4px solid var(--ink);
+      border-bottom:4px solid var(--ink);
+      padding:8px 20px;
+      position:relative;
+      box-shadow:12px 12px 0 rgba(0,0,0,0.06);
+      border-radius:0;
+      overflow:hidden;
+    }
+
+    /* decorative film-strip at left (tuck inside visible area) */
+    .video-wrap::before{
+      content:'';
+      position:absolute;
+      left:12px; top:20px; bottom:20px; width:18px;
+      background:repeating-linear-gradient(180deg, var(--muted-blue) 0 6px, transparent 6px 12px);
+      border-radius:4px;
+      border-right:3px solid var(--ink);
+      box-shadow:4px 4px 0 rgba(0,0,0,0.06);
+      z-index:5;
+    }
+
+    .video-player{
+      width:100%;
+      height:auto;
+      aspect-ratio:16/9;
+      object-fit:cover;   /* cover ensures full width fill */
+      display:block;
+      border-radius:2px;
+      background:#000;
+    }
+
+    .play-overlay{
+      position:absolute; inset:8px; display:flex; align-items:center; justify-content:center; pointer-events:none;
+      z-index:10;
+    }
+    .play-btn{ /* unchanged visual; still used to play since native controls were removed */
+      pointer-events:auto;
+      width:84px;height:84px;border-radius:50%;
+      background:var(--soft-yellow);border:4px solid var(--ink);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--ink);font-weight:900;font-family:'Courier Prime', monospace;
+      box-shadow:6px 6px 0 var(--shadow-dark);cursor:pointer;
+      transform:scale(1);animation:play-pulse 1.8s infinite;
+    }
+    .play-btn:active{transform:scale(.96)}
+
+    @keyframes play-pulse{0%{transform:scale(.96)}50%{transform:scale(1.06)}100%{transform:scale(.96)}}
+
+    .video-meta{
+      flex:1;
+      min-width:240px;
+      color:var(--muted-gray);
+      font-family:'Courier Prime', monospace;
+    }
+    .video-meta h3{font-family:'Bangers',cursive;color:var(--coral);margin-bottom:6px;font-size:32px;text-shadow:2px 2px 0 var(--shadow-dark)}
+    .video-meta p{margin-bottom:12px}
+    .vhs-label{
+      display:inline-block;padding:6px 10px;background:var(--ink);color:var(--cream);font-weight:700;border-radius:4px;border:2px solid var(--shadow-dark);
+      box-shadow:4px 4px 0 rgba(0,0,0,0.12);font-family:'Courier Prime';
+    }
+
+    /* responsive adjustments */
+    @media (max-width:900px){
+      .video-section{flex-direction:column;align-items:stretch}
+      .video-wrap{order:0}
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1000px){
+      .hero-inner{grid-template-columns:1fr 320px}
+      .headline{font-size:100px}
+    }
+    @media (max-width:800px){
+      nav ul{display:none}
+      .hero-inner{grid-template-columns:1fr}
+      .hero-side{order:-1;margin-bottom:10px}
+      .headline{font-size:60px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:420px){
+      .headline{font-size:44px}
+      .cards{grid-template-columns:1fr}
+      .cartoon-card{width:260px;height:220px}
+      .plane{display:none}
+    }
+
+    /* Retro-styled Flipbook (full-bleed / cover whole width) */
+    .fp-iframe-wrap{
+      width:100vw;                            /* full viewport width */
+      max-width: none;
+      margin-left: calc(50% - 50vw);          /* center full-bleed element */
+      margin-top:34px;
+      margin-bottom:34px;
+      position:relative;
+      background: linear-gradient(180deg, var(--cream) 0%, rgba(255,255,255,0.6) 100%);
+      padding:16px 22px;
+      border-top:4px solid var(--ink);
+      border-bottom:4px solid var(--ink);
+      border-left:0;
+      border-right:0;
+      box-shadow: none;                        /* remove offset shadow for edge-to-edge */
+      border-radius:0;                         /* flush to edges */
+      overflow:hidden;
+      background-image: linear-gradient(transparent, rgba(0,0,0,0.01));
+    }
+
+    /* header bar above iframe with retro label (keep inside centered container area) */
+    .fp-header{
+      width:100%;
+      margin:0 0 10px;
+      padding:0 22px;              /* match .fp-iframe-wrap horizontal gutter */
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      box-sizing:border-box;
+    }
+
+
+
+    /* actual iframe styling - keeps full width within the wrap */
+    .fp-iframe{
+      width:100vw;                         /* span viewport */
+      max-width:none;
+      margin-left: calc(50% - 50vw);       /* center full-bleed */
+      border-radius:0;                     /* flush edges */
+      border:0;                            /* optional: remove border */
+      height:80vh;                         /* adjust as needed */
+      box-shadow:none;                     /* remove shadow if you want true edge */
+      display:block;
+      box-sizing:border-box;
+    }
+    /* if you keep wrap padding and want iframe to fill it: */
+    .fp-iframe{ width:calc(100% + 44px); margin-left:-22px; } /* alternative */
+
+    /* decorative film-strip left edge: place inside the viewport edge */
+    .fp-iframe-wrap::before{
+      content:'';
+      position:absolute;
+      left:18px; top:28px; bottom:28px; width:18px;
+      background:repeating-linear-gradient(180deg, var(--muted-blue) 0 6px, transparent 6px 12px);
+      border-right:3px solid var(--ink);
+      border-radius:3px;
+      box-shadow:3px 3px 0 rgba(0,0,0,0.06);
+      pointer-events:none;
+    }
+
+    /* small corner curl */
+    .fp-iframe-wrap::after{
+      content:'';
+      position:absolute;
+      right:14px; bottom:14px; width:64px; height:54px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(0,0,0,0.02));
+      transform:rotate(12deg);
+      border:2px solid rgba(0,0,0,0.04);
+      border-radius:6px;
+      pointer-events:none;
+    }
+
+    .fp-footer{
+      width:100%;
+      margin:8px 0 0;
+      padding:0 22px;               /* same gutter as header */
+      box-sizing:border-box;
+      font-family:'Courier Prime', monospace;
+      color:var(--muted-gray);
+      font-size:13px;
+      display:flex;
+      justify-content:flex-end;
+      gap:8px;
+    }
+
+    /* responsive: reduce iframe height on small screens */
+    @media (max-width:1000px){
+      .fp-iframe{height:60vh; min-height:360px}
+      .fp-header,.fp-footer{padding:0 12px}
+    }
+    @media (max-width:420px){
+      .fp-iframe{height:50vh; min-height:300px}
+      .fp-iframe-wrap{padding:10px}
+      .fp-label{font-size:16px;padding:5px 10px}
+    }
+
+    /* small utility */
+    .btn{
+        display:inline-block;padding:10px 18px;border-radius:4px;
+        background:var(--coral);color:#fff;text-decoration:none;font-weight:700;
+        border: 2px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--shadow-dark);
+        transform:translateY(0);transition:transform .18s ease
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow: 6px 6px 0 var(--shadow-dark); background: #d85542;}
+
+    /* Retro-styled download links (replaces inline block with themed buttons) */
+    .fp-downloads{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      align-items:center;
+      margin:22px auto;
+      padding:0 20px;
+      max-width:1100px;
+      box-sizing:border-box;
+    }
+
+    .dl-link{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      color:#fff;
+      background: linear-gradient(180deg, var(--muted-blue), #50767b);
+      padding:12px 18px;
+      border:3px solid var(--ink);
+      border-radius:8px;
+      box-shadow:8px 8px 0 var(--shadow-dark);
+      transition:transform .18s ease, box-shadow .18s ease;
+      min-width:110px;
+      text-align:center;
+      font-family:'Courier Prime', monospace;
+    }
+
+    .dl-link img{
+      width:46px;
+      height:46px;
+      object-fit:contain;
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,0.12));
+    }
+
+    .dl-link h6{
+      margin:0;
+      font-size:0.95rem;
+      line-height:1;
+      color:#fff;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    .dl-link .muted{
+      font-size:0.72rem;
+      color:var(--cream);
+      opacity:0.9;
+      margin-top:-2px;
+    }
+
+    .dl-link:hover{
+      transform:translateY(-6px);
+      box-shadow:12px 12px 0 rgba(0,0,0,0.14);
+    }
+
+    @media (max-width:520px){
+      .fp-downloads{gap:12px;padding:0 10px}
+      .dl-link{padding:10px 12px;min-width:90px}
+      .dl-link img{width:40px;height:40px}
+      .dl-link h6{font-size:0.85rem}
+    }
+
+    /* Retro feature-card hover effects */
+    .feature-list{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+
+    .feature-card{
+      flex:1;
+      min-width:260px;
+      background: linear-gradient(180deg,#fff,#fbfaf6);
+      padding:16px;
+      border:2px solid var(--ink);
+      border-radius:6px;
+      box-shadow:4px 4px 0 rgba(0,0,0,0.12);
+      position:relative;
+      overflow:hidden;
+      transition:transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s, border-color .18s;
+      cursor:default;
+      will-change:transform;
+      font-family:'Courier Prime', monospace;
+    }
+
+    .feature-card h4{ 
+      font-family:'Bangers',cursive;
+      color:var(--coral);
+      font-size:1.25rem;
+      margin-bottom:8px;
+    }
+
+    .feature-card p{
+      color:var(--muted-gray);
+      font-size:14px;
+      margin:0;
+    }
+
+    /* subtle paper overlay visible on hover */
+    .feature-card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.02) 100%);
+      opacity:0;
+      transition:opacity .22s;
+      mix-blend-mode:multiply;
+    }
+
+    /* decorative taped corner showing when active */
+    .feature-card::after{
+      content:'';
+      position:absolute;
+      top:10px;
+      right:10px;
+      width:50px;
+      height:18px;
+      background:var(--soft-yellow);
+      transform:rotate(6deg);
+      border:2px solid var(--ink);
+      border-radius:3px;
+      box-shadow:3px 3px 0 rgba(0,0,0,0.08);
+      opacity:0;
+      transition:opacity .22s;
+    }
+
+    .feature-card:focus-within,
+    .feature-card:hover{
+      transform: translateY(-10px) rotate(-1deg) scale(1.02);
+      box-shadow:12px 12px 0 rgba(201,76,56,0.12);
+      border-color:var(--coral);
+      z-index:6;
+    }
+
+    .feature-card:focus-within::before,
+    .feature-card:hover::before{ opacity:0.08; }
+
+    .feature-card:focus-within::after,
+    .feature-card:hover::after{ opacity:1; }
+
+    /* accessible focus outline */
+    .feature-card:focus-within{ outline: 3px dashed rgba(201,76,56,0.12); outline-offset:6px; }
+
+    @media (max-width:800px){
+      .feature-card{ padding:14px; border-radius:4px }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-wrap">
+          <a href="https://www.aasf.in">
+          <img src="images/aasf-white.png" alt="logo" style="height: 80px;object-fit:contain;filter:grayscale(0);">
+        </a>
+        </div>
+        <h3>Abhishar</h3>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <!-- <li><a class="btn" href="#book">Get Book</a></li> -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="plane" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="headline-wrap">
+          <div style="position:relative;display:inline-block">
+            <div class="sticker">15.0</div>
+            <div class="headline">Abhishar<br>v15.0</div>
+          </div>
+
+          <div class="subtitle-box">A Stroll through timeless Street</div>
+        </div>
+
+        <div class="hero-side">
+          <div class="cartoon-card">
+            <img src="/images/Disney GIF.gif" alt="retro-character">
+            </div>
+
+          <div style="text-align:center">
+            <p style="color:var(--ink);max-width:360px; margin-top: 15px; font-family: 'Courier Prime', monospace;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section">
+      <h2>Retro World</h2>
+      <p class="lead">Enter a realm where pixelated heroes conquer 8-bit landscapes and the scratch of vinyl scores the rhythm of the night. From the tactile click of heavy machinery to the grainy romance of the silver screen, this is where the golden age of tech meets the timeless art of play.
+      </p>
+
+      <div class="cards" aria-hidden="false">
+        <div class="card">
+          <img src="/images/retroTech.jpg" alt="card-1">
+          <h4>Retro Tech</h4>
+          <p>Celebrating the tactile beauty of analog engineering and the dawn of the digital age.</p>
+        </div>
+
+        <div class="card">
+          <img src="/images/retroCinema1.jpg" alt="card-2">
+          <h4>Retro Cinema</h4>
+          <p>Honoring the silver screen legends and the timeless art of visual storytelling.</p>
+        </div>
+
+        <div class="card">
+          <img src="/images/retroMusic.jpg" alt="card-3">
+          <h4>Retro Music</h4>
+          <p>The warm crackle of needle on wax and the soundtracks that defined an era.</p>
+        </div>
+
+        <div class="card">
+          <img src="/images/retroGames.jpg" alt="card-4">
+          <h4>Retro Games</h4>
+          <p>Reliving the golden era of high scores, distinct pixels, and joystick mastery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Featured Articles</h2>
+      <p class="lead">Abhishar feels incomplete without articles and poems from our talented alumni, showcasing their creativity, opinions, and experiences, adding depth and inspiration to our publication.
+        <br><br>
+
+Here are the featured articles from our esteemed alumni in this edition.</p>
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:18px">
+        <div style="flex:1;min-width:260px;background:#fff;padding:14px;border:2px solid var(--ink); border-radius:4px; box-shadow: 4px 4px 0 rgba(0,0,0,0.1);">
+          <h4 style="font-family:'Bangers',cursive;color:var(--coral); font-size: 1.4rem;">Cultivating your inner compass</h4>
+          <p style="color:var(--muted-gray);font-size:14px; font-family: 'Courier Prime';">Gaurav Ojha</p>
+        </div>
+
+        <div style="flex:1;min-width:260px;background:#fff;padding:14px;border:2px solid var(--ink); border-radius:4px; box-shadow: 4px 4px 0 rgba(0,0,0,0.1);">
+          <h4 style="font-family:'Bangers',cursive;color:var(--coral); font-size: 1.4rem;">You Are Going to Die</h4>
+          <p style="color:var(--muted-gray);font-size:14px; font-family: 'Courier Prime';">Kshitij Ayush </p>
+        </div>
+
+        <div style="flex:1;min-width:260px;background:#fff;padding:14px;border:2px solid var(--ink); border-radius:4px; box-shadow: 4px 4px 0 rgba(0,0,0,0.1);">
+          <h4 style="font-family:'Bangers',cursive;color:var(--coral); font-size: 1.4rem;">Relax, AI Isn’t Coming for Your Job!</h4>
+          <p style="color:var(--muted-gray);font-size:14px; font-family: 'Courier Prime';">Irita Mishra </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Lifescape</h2>
+      <p class="lead">A curated gallery of artwork from our talented students, showcasing diverse styles and themes that capture the essence of life and creativity.</p>
+
+      <div class="cards" style="margin-top:18px">
+        <div class="card"><img src="/images/krishna.jpg" alt="g1"><h4>Lord Krishna</h4><p>Divine grace, timeless wisdom.</p></div>
+        <div class="card"><img src="/images/lord.jpg" alt="g2"><h4>Lord Ganesha</h4><p>Pure devotion in every stroke.</p></div>
+        <div class="card"><img src="/images/art.png" alt="g3"><h4>Somewhere else</h4><p>Nature, reimagined vertex by vertex.</p></div>
+        <div class="card"><img src="/images/gojo.jpg" alt="g4"><h4>Anime Art</h4><p>If confidence had a face, it would wear a blindfold and a smirk.</p></div>
+      </div>
+    </section> <!-- end of gallery -->
+
+    <!-- NEW: Retro Video Section (full width, no native controls UI) -->
+    <section id="video" class="video-section" aria-labelledby="video-title">
+      <div class="video-wrap" aria-hidden="false">
+        <video id="retroVideo" class="video-player" poster="/images/video-poster.jpg" preload="metadata" aria-label="Retro feature video">
+          <source src="/videos/retroClip.mp4" type="video/mp4">
+          <!-- Fallback -->
+          Your browser does not support HTML5 video.
+        </video>
+
+        <div class="play-overlay" aria-hidden="true">
+          <button id="playBtn" class="play-btn" aria-label="Play retro video">▶</button>
+        </div>
+      </div>
+    </section>
+    <!-- end new section -->
+ 
+    <!-- retro-styled flipbook -->
+    <div class="fp-iframe-wrap" aria-label="Flipbook viewer">
+      <div class="fp-header">
+        <strong class="fp-label">Abhishar — Flipbook</strong>
+        <span class="fp-badge">Digital • Flipbook</span>
+      </div>
+
+      <iframe allowfullscreen="allowfullscreen" scrolling="no" class="fp-iframe" src="https://heyzine.com/flip-book/37e9b576f2.html" title="Abhishar flipbook"></iframe>
+
+      <div class="fp-footer">Tip: open full-screen for best reading experience</div>
+    </div>
+    
+    <div class="fp-downloads" aria-hidden="true">
+      <a href="https://drive.google.com/file/d/1u4jxBy1CkdsEi2CXQWcgkXwJJDPlyXeg/view?usp=sharing" class="dl-link" target="_blank">
+        <img src="./images/wheel.gif" alt="Low Resolution">
+        <h6>Low <br> Resolution</h6>
+        <div class="muted">For quick viewing</div>
+      </a>
+      <a href="https://drive.google.com/file/d/1ONgAonIUCGsuPWQAbXdtklWQ4FHSMetk/view?usp=sharing" class="dl-link" target="_blank">
+        <img src="./images/wheel.gif" alt="High Resolution">
+        <h6>High <br> Resolution</h6>
+        <div class="muted">Best quality download</div>
+      </a>
+    </div>
+
+    <section id="book" class="section">
+      <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h2> Abhishar</h2>
+          <p class="lead">Abhishar is the annual magazine of AASF and also of the prestigious institute ABV-IIITM Gwalior. This magazine is a space for students to exhibit their literary talents and express their ideas and opinions.“Abhishar”, the annual magazine of AASF, means companionship and has evolved from the names of our late AASF members- Abhinav Saxena and Tushar Sharma -two indispensable work engines of AASF.</p>
+          <!-- <p style="margin-top:12px"><a class="btn" href="#">Order Now</a></p> -->
+        </div>
+
+        <div style="flex-basis:360px">
+          <div style="background:var(--muted-blue);padding:18px;border: 3px solid var(--ink); border-radius:4px;box-shadow:8px 8px 0 var(--shadow-dark)">
+            <img src="/images/cover.png" alt="cover" style="width:100%;border-radius:2px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="inner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/images/aasf-white.png" style="width:56px;height:auto; filter: grayscale(1) brightness(2);">
+        <div>
+          <strong style="color: #fff; font-family: 'Bangers', cursive; letter-spacing: 1px; font-size: 1.2rem;">Abhishar v15.0</strong>
+          <div style="color:#dcebf5;font-size:13px; font-family: 'Courier Prime';">A Stroll through timeless street</div>
+        </div>
+      </div>
+      <div style="color:#fff;opacity:.9; font-family: 'Courier Prime';">© 2025 Abhishar</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple: Smooth anchor scroll behaviour for older browsers
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const href=a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+
+    // IntersectionObserver to reveal sections and cards as they enter view
+    const ioOptions = {root: null, rootMargin: '0px', threshold: 0.14};
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, ioOptions);
+
+    document.querySelectorAll('.section').forEach(s=>io.observe(s));
+    document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+    // small subtle loop to nudge the headline every few seconds (only when visible)
+    const headline = document.querySelector('.headline');
+    let headlineTimer = null;
+    function nudgeHeadline(){
+      if(!headline) return;
+      headline.animate([
+        { transform: 'translateY(0) rotate(0deg)' },
+        { transform: 'translateY(-6px) rotate(-1deg)' },
+        { transform: 'translateY(0) rotate(0deg)' }
+      ], { duration: 2200, easing: 'ease-in-out' });
+    }
+    headlineTimer = setInterval(()=>{
+      const rect = headline.getBoundingClientRect();
+      if(rect.top >= 0 && rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) + 100){
+        nudgeHeadline();
+      }
+    }, 5200);
+
+    // Retro video play behavior: clicking the big play button starts the video and hides overlay
+    (function(){
+      const video = document.getElementById('retroVideo');
+      const playBtn = document.getElementById('playBtn');
+      if(!video || !playBtn) return;
+
+      playBtn.addEventListener('click', e=>{
+        e.preventDefault();
+        video.play().catch(()=>{ /* autoplay blocked — fallback to controls */ });
+        // hide visible overlay affordance once playing
+        playBtn.style.opacity = '0'; playBtn.style.pointerEvents = 'none';
+      });
+
+      // when user uses native controls or ends, restore overlay affordance
+      video.addEventListener('pause', ()=>{ playBtn.style.opacity='1'; playBtn.style.pointerEvents='auto' });
+      video.addEventListener('ended', ()=>{ playBtn.style.opacity='1'; playBtn.style.pointerEvents='auto' });
+    })();
+  </script>
+
+</body>
+</html>
